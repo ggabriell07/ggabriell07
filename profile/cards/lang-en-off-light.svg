@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="44" viewBox="0 0 132 44" role="img" aria-label="EN">
+<title>EN</title>
+<style>
+@font-face{font-family:JBM;font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAAKYABAAAAAABdQAAAJBAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhwoBmA/U1RBVF4APBEICnB0CwgAATYCJAMIBCAFhD4HIAwHG7gEEdWbd8i+OjAPzZWbQhuJpb4mhRg0V1dCHnTf2PTduaWNh//f3//Ptfd594EfQmKiGIoTmpwZv0dnBNPP8tHckEZJFxGPLDGSSn6T7SaaG72R//6NAdAf1dbXKod66qY+Puj7aoqEGGVja2lvb4G0LaAMukAC73wDhhwGAJm3qqjv2CuZHieTM9MuAjWAEJIQAlXaaitGj508W4UC/gMguusugaeNN6/YvVUd3MwVaX4cU0Y6ujgmjX+KpfrFcBKVAAIAJo7EA2NMzX/+lf9E347i/NtJ3dMLOioTQoWEpjK6SvvWrd8d2LB7xeaoF7prriQLKRpAICNFEcdId5DYxVhKPIKE/NiPJi/0RCkLKRr/j3qT/3f+3xaAEP+pBxmUkNAe3QEFIERN4+qyWjUUJGuvWL3kVEWuLqqWnlRp9YsrM48fet575kkzLXyx/832lsX4NL3rqXkFvd7eIm/f7RQQSIOKFYfpv6x+8NeKnD/i5fNrp/DyxdNPP+mT5ucPlCQQ/DlJ8wG8w4gge0aab6HVFgpkxyvcLgkAkCVUO5pFUYk7PzoJbb0iSZ3HJBvsBCn0tZaUaW0yLumtsy6o0ZwU6jwm9WqYVV+qYaDzwIjE+4J4w77CKF0cRBFmxMT5GWOcPYQqPck+IssNxrCer1crfwzTCGzHpIJDGNDrpjuxvMOkzTIKWC81hdcBRJ/Ib+mWoRWsgG1ZaMxyGOqiSPLNYqFMoUs6ZxgtCEMXefNRX8z9xbrT6RZ/4cD1Ig==) format('woff2')}
+text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="131" height="43" rx="14" fill="#FAFBF7" stroke="#DCE3D5"/><rect x="18" y="17" width="9" height="9" rx="2" fill="#E8EDE3"/><rect x="30" y="17" width="9" height="9" rx="2" fill="#BFE0B0"/><rect x="42" y="17" width="9" height="9" rx="2" fill="#BFE0B0"/><text x="62" y="28" font-size="15" fill="#5C6B62">EN</text>
+</svg>

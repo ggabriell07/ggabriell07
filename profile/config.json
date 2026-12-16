@@ -1,0 +1,317 @@
+{
+  "username": "ggabriell07",
+  "fullName": "Gabriel Speck",
+  "headerName": "GABRIEL",
+  "role": "Applied AI Engineer · Co-founder @ Flectos",
+  "location": "Florianópolis, Brazil",
+  "headerVisual": "terminal",
+  "terminalTitle": "~/flectos",
+  "terminal": [
+    {
+      "type": "cmd",
+      "text": "claude"
+    },
+    {
+      "type": "out",
+      "text": "reading context"
+    },
+    {
+      "type": "out",
+      "text": "routing intent"
+    },
+    {
+      "type": "out",
+      "text": "calling the model"
+    },
+    {
+      "type": "ok",
+      "text": "evals passed"
+    },
+    {
+      "type": "cmd",
+      "text": "git push"
+    },
+    {
+      "type": "ok",
+      "text": "deployed"
+    }
+  ],
+  "about": [
+    {
+      "message": "build: Flectos, behavioral decision AI on WhatsApp",
+      "date": "Now"
+    },
+    {
+      "message": "learn: RAG, MCP and LLM evaluation pipelines",
+      "date": "This month"
+    },
+    {
+      "message": "ship: public AI routing and schema patterns with CI",
+      "date": "Sep 2026"
+    },
+    {
+      "message": "feat: financial systems in production at Matera",
+      "date": "2022"
+    },
+    {
+      "message": "fix: incident analysis and automation at DXC Technology",
+      "date": "2021"
+    },
+    {
+      "message": "init: 7+ years in production systems, from Softplan",
+      "date": "2019"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "icon": "siPython"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Node.js",
+      "icon": "siNodedotjs"
+    },
+    {
+      "name": "Java",
+      "icon": "siOpenjdk"
+    },
+    {
+      "name": "Spring",
+      "icon": "siSpring"
+    },
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "siPostgresql"
+    },
+    {
+      "name": "Supabase",
+      "icon": "siSupabase"
+    },
+    {
+      "name": "Oracle",
+      "icon": "line:database"
+    },
+    {
+      "name": "Kafka",
+      "icon": "siApachekafka"
+    },
+    {
+      "name": "n8n",
+      "icon": "siN8n"
+    },
+    {
+      "name": "Claude",
+      "icon": "siClaude"
+    },
+    {
+      "name": "Groq",
+      "icon": "line:wave"
+    },
+    {
+      "name": "Stripe",
+      "icon": "siStripe"
+    },
+    {
+      "name": "Docker",
+      "icon": "siDocker"
+    },
+    {
+      "name": "Linux",
+      "icon": "siLinux"
+    },
+    {
+      "name": "Traefik",
+      "icon": "siTraefikproxy"
+    },
+    {
+      "name": "Actions",
+      "icon": "siGithubactions"
+    },
+    {
+      "name": "Grafana",
+      "icon": "siGrafana"
+    },
+    {
+      "name": "Kibana",
+      "icon": "siKibana"
+    }
+  ],
+  "projects": [
+    {
+      "name": "flectos",
+      "url": "https://github.com/ggabriell07/flectos",
+      "description": "Behavioral decision intelligence: conversational AI, multimodal input and deterministic routing.",
+      "language": "Python",
+      "tags": [
+        "llm",
+        "whatsapp",
+        "observability"
+      ]
+    },
+    {
+      "name": "whatsapp-intent-router-patterns",
+      "url": "https://github.com/ggabriell07/whatsapp-intent-router-patterns",
+      "description": "Deterministic-first, state-aware intent routing with PT-BR regression cases.",
+      "language": "JavaScript",
+      "tags": [
+        "routing",
+        "evals",
+        "ci"
+      ]
+    },
+    {
+      "name": "supabase-whatsapp-bot-schema",
+      "url": "https://github.com/ggabriell07/supabase-whatsapp-bot-schema",
+      "description": "Postgres reference for conversation state, behavioral signals, RLS and incidents.",
+      "language": "PLpgSQL",
+      "tags": [
+        "postgres",
+        "rls",
+        "supabase"
+      ]
+    },
+    {
+      "name": "hermeshub",
+      "url": "https://github.com/ggabriell07/hermeshub",
+      "description": "AI content SaaS case: Claude, Instagram Graph API, OAuth2 and AES-256-GCM.",
+      "language": "JavaScript",
+      "tags": [
+        "saas",
+        "oauth2",
+        "security"
+      ]
+    },
+    {
+      "name": "n8n-whatsapp-patterns",
+      "url": "https://github.com/ggabriell07/n8n-whatsapp-patterns",
+      "description": "Production patterns for WhatsApp transport, multimodal media, workflow state and guardrails.",
+      "language": "JavaScript",
+      "tags": [
+        "n8n",
+        "hkdf",
+        "ci"
+      ]
+    },
+    {
+      "name": "evolution-api-production-guide",
+      "url": "https://github.com/ggabriell07/evolution-api-production-guide",
+      "description": "Operations guide for self-hosted Evolution API v2: webhooks, media, Docker and failure modes.",
+      "language": "Markdown",
+      "tags": [
+        "ops",
+        "webhooks",
+        "docker"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/gabrielspeck",
+      "icon": "line:linkedin"
+    },
+    {
+      "label": "Flectos",
+      "url": "https://flectos.com.br",
+      "icon": "line:globe"
+    }
+  ],
+  "textProfile": "profile/text-profile.md",
+  "i18n": {
+    "pt-BR": {
+      "role": "Engenheiro de IA aplicada · Cofundador @ Flectos",
+      "location": "Florianópolis, Brasil",
+      "about": [
+        {
+          "message": "build: Flectos, IA de decisão comportamental no WhatsApp",
+          "date": "Agora"
+        },
+        {
+          "message": "learn: RAG, MCP e pipelines de avaliação de LLM",
+          "date": "Este mês"
+        },
+        {
+          "message": "ship: padrões públicos de roteamento e schema com CI",
+          "date": "Set 2026"
+        },
+        {
+          "message": "feat: sistemas financeiros em produção na Matera",
+          "date": "2022"
+        },
+        {
+          "message": "fix: análise de incidentes e automação na DXC Technology",
+          "date": "2021"
+        },
+        {
+          "message": "init: 7+ anos em sistemas de produção, desde a Softplan",
+          "date": "2019"
+        }
+      ],
+      "terminal": [
+        {
+          "type": "cmd",
+          "text": "claude"
+        },
+        {
+          "type": "out",
+          "text": "lendo o contexto"
+        },
+        {
+          "type": "out",
+          "text": "roteando a intenção"
+        },
+        {
+          "type": "out",
+          "text": "chamando o modelo"
+        },
+        {
+          "type": "ok",
+          "text": "evals aprovados"
+        },
+        {
+          "type": "cmd",
+          "text": "git push"
+        },
+        {
+          "type": "ok",
+          "text": "em produção"
+        }
+      ],
+      "projects": [
+        {
+          "description": "Inteligência de decisão comportamental: IA conversacional, entrada multimodal e roteamento determinístico."
+        },
+        {
+          "description": "Roteamento de intenção determinístico primeiro, com estado e casos de regressão em PT-BR."
+        },
+        {
+          "description": "Referência Postgres para estado de conversa, sinais comportamentais, RLS e incidentes."
+        },
+        {
+          "description": "Case de SaaS de conteúdo com IA: Claude, Instagram Graph API, OAuth2 e AES-256-GCM."
+        },
+        {
+          "description": "Padrões de produção para transporte WhatsApp, mídia multimodal, estado de workflow e guardrails."
+        },
+        {
+          "description": "Guia de operação da Evolution API v2 self-hosted: webhooks, mídia, Docker e modos de falha."
+        }
+      ],
+      "textProfile": "profile/text-profile.pt-BR.md",
+      "principle": "Lógica determinística para problemas determinísticos. LLM onde interpretar gera valor."
+    }
+  },
+  "principle": "Deterministic logic for deterministic problems. LLMs where interpretation creates value."
+}
