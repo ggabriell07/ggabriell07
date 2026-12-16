@@ -53,6 +53,7 @@ query($login: String!, $cursor: String) {
       totalCount
       pageInfo { hasNextPage endCursor }
       nodes {
+        name
         stargazerCount
         languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
           edges { size node { name color } }
@@ -65,6 +66,8 @@ query($login: String!, $cursor: String) {
 const { user } = await gql(userQuery, { login: config.username });
 if (!user) throw new Error(`User ${config.username} not found`);
 
+// Repos left out of the language card. The profile repo holds this generator, not your work.
+const excludeLangs = new Set(config.languagesExcludeRepos ?? [config.username]);
 let stars = 0;
 let repoCount = 0;
 const langs = new Map();
@@ -75,6 +78,7 @@ do {
   repoCount = page.totalCount;
   for (const repo of page.nodes) {
     stars += repo.stargazerCount;
+    if (excludeLangs.has(repo.name)) continue; // tooling repos don't represent your code
     for (const edge of repo.languages.edges) {
       const cur = langs.get(edge.node.name) ?? { size: 0, color: edge.node.color };
       cur.size += edge.size;

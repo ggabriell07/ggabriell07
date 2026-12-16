@@ -82,7 +82,7 @@ const STRINGS = {
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     sample: 'Sample data', tools: (n) => `${n} tools`, last12: 'last 12 months', square: '1 square = 1%',
     contribs: (n) => `${n} contributions in the last year`, repos: (n) => `${n} public repos`,
-    stats: ['commits', 'PRs', 'issues', 'stars', 'repos'], other: 'Other',
+    stats: { commits: 'commits', repos: 'repos', followers: 'followers', stars: 'stars', prs: 'PRs', issues: 'issues' }, other: 'Other',
     less: 'Less', more: 'More', total: 'total', current: 'current streak', longest: 'longest streak', none: 'no streak yet',
     details: 'Full profile in text: experience, stack and credentials',
     alt: { about: 'About me as a git log', stats: 'GitHub stats', langs: 'Languages by code size', streak: 'Contribution graph and streaks', projects: 'Projects', footer: 'git push origin main, Everything up-to-date', switch: 'Language' },
@@ -91,7 +91,7 @@ const STRINGS = {
     months: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
     dayFirst: true, sample: 'Dados de exemplo', tools: (n) => `${n} ferramentas`, last12: 'últimos 12 meses', square: '1 quadrado = 1%',
     contribs: (n) => `${n} contribuições no último ano`, repos: (n) => `${n} repositórios públicos`,
-    stats: ['commits', 'PRs', 'issues', 'estrelas', 'repos'], other: 'Outras',
+    stats: { commits: 'commits', repos: 'repos', followers: 'seguidores', stars: 'estrelas', prs: 'PRs', issues: 'issues' }, other: 'Outras',
     less: 'Menos', more: 'Mais', total: 'total', current: 'sequência atual', longest: 'maior sequência', none: 'sem sequência ainda',
     details: 'Perfil completo em texto: experiência, stack e certificações',
     alt: { about: 'Sobre mim como um git log', stats: 'Estatísticas do GitHub', langs: 'Linguagens por volume de código', streak: 'Gráfico de contribuições e sequências', projects: 'Projetos', footer: 'git push origin main, Everything up-to-date', switch: 'Idioma' },
@@ -482,10 +482,12 @@ async function stats(t) {
   const W = 630; const H = 400; const a = new Anim(12);
   let b = titleBar(t, a, '~/stats', data.sample ? '' : S.last12, W);
   if (data.sample) b += sampleTag(t, W);
-  const items = [
-    [S.stats[0], data.stats.commits], [S.stats[1], data.stats.prs], [S.stats[2], data.stats.issues],
-    [S.stats[3], data.stats.stars], [S.stats[4], data.stats.repos],
-  ];
+  // Only non-zero numbers, in priority order, at most 5: a row of empty towers reads worse than none.
+  const items = ['commits', 'repos', 'followers', 'stars', 'prs', 'issues']
+    .map((k) => [S.stats[k], data.stats[k] ?? 0])
+    .filter(([, v]) => v > 0)
+    .slice(0, 5);
+  if (!items.length) items.push([S.stats.repos, data.stats.repos ?? 0]);
   const max = Math.max(...items.map((i) => i[1]), 1);
   const slot = (W - 80) / items.length; const base = 324; const sq = 14; const gap = 3; const maxRows = 11;
   items.forEach(([label, v], ti) => {
