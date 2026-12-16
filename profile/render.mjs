@@ -480,7 +480,7 @@ async function stack(t) {
 
 async function stats(t) {
   const W = 630; const H = 400; const a = new Anim(12);
-  let b = titleBar(t, a, '~/stats', data.sample ? '' : S.last12, W);
+  let b = titleBar(t, a, '~/stats', '', W);
   if (data.sample) b += sampleTag(t, W);
   // Only non-zero numbers, in priority order, at most 5: a row of empty towers reads worse than none.
   const items = ['commits', 'repos', 'followers', 'stars', 'prs', 'issues']
