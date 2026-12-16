@@ -32,6 +32,7 @@ async function gql(query, variables) {
 const userQuery = `
 query($login: String!) {
   user(login: $login) {
+    createdAt
     followers { totalCount }
     contributionsCollection {
       totalCommitContributions
@@ -102,6 +103,7 @@ const out = {
     repos: repoCount,
     followers: user.followers.totalCount,
   },
+  createdAt: user.createdAt,
   totalContributions: cc.contributionCalendar.totalContributions,
   days,
   languages: [...langs.entries()]

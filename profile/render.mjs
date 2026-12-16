@@ -82,7 +82,7 @@ const STRINGS = {
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     sample: 'Sample data', tools: (n) => `${n} tools`, last12: 'last 12 months', square: '1 square = 1%',
     contribs: (n) => `${n} contributions in the last year`, repos: (n) => `${n} public repos`,
-    stats: { commits: 'commits', repos: 'repos', followers: 'followers', stars: 'stars', prs: 'PRs', issues: 'issues' }, other: 'Other',
+    stats: { commits: 'commits', activeDays: 'active days', bestDay: 'best day', repos: 'repos', years: 'yrs on GitHub', followers: 'followers', stars: 'stars', prs: 'PRs', issues: 'issues' }, other: 'Other',
     less: 'Less', more: 'More', total: 'total', current: 'current streak', longest: 'longest streak', none: 'no streak yet',
     details: 'Full profile in text: experience, stack and credentials',
     alt: { about: 'About me as a git log', stats: 'GitHub stats', langs: 'Languages by code size', streak: 'Contribution graph and streaks', projects: 'Projects', footer: 'git push origin main, Everything up-to-date', switch: 'Language' },
@@ -91,7 +91,7 @@ const STRINGS = {
     months: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
     dayFirst: true, sample: 'Dados de exemplo', tools: (n) => `${n} ferramentas`, last12: 'últimos 12 meses', square: '1 quadrado = 1%',
     contribs: (n) => `${n} contribuições no último ano`, repos: (n) => `${n} repositórios públicos`,
-    stats: { commits: 'commits', repos: 'repos', followers: 'seguidores', stars: 'estrelas', prs: 'PRs', issues: 'issues' }, other: 'Outras',
+    stats: { commits: 'commits', activeDays: 'dias ativos', bestDay: 'melhor dia', repos: 'repos', years: 'anos de GitHub', followers: 'seguidores', stars: 'estrelas', prs: 'PRs', issues: 'issues' }, other: 'Outras',
     less: 'Menos', more: 'Mais', total: 'total', current: 'sequência atual', longest: 'maior sequência', none: 'sem sequência ainda',
     details: 'Perfil completo em texto: experiência, stack e certificações',
     alt: { about: 'Sobre mim como um git log', stats: 'Estatísticas do GitHub', langs: 'Linguagens por volume de código', streak: 'Gráfico de contribuições e sequências', projects: 'Projetos', footer: 'git push origin main, Everything up-to-date', switch: 'Idioma' },
@@ -483,8 +483,15 @@ async function stats(t) {
   let b = titleBar(t, a, '~/stats', '', W);
   if (data.sample) b += sampleTag(t, W);
   // Only non-zero numbers, in priority order, at most 5: a row of empty towers reads worse than none.
-  const items = ['commits', 'repos', 'followers', 'stars', 'prs', 'issues']
-    .map((k) => [S.stats[k], data.stats[k] ?? 0])
+  // Derived from data already fetched: days with any contribution, busiest day, account age.
+  const year = data.days.slice(-365);
+  const derived = {
+    activeDays: year.filter((d) => d.count > 0).length,
+    bestDay: Math.max(0, ...year.map((d) => d.count)),
+    years: data.createdAt ? Math.floor((Date.now() - Date.parse(data.createdAt)) / (365.25 * 864e5)) : 0,
+  };
+  const items = ['commits', 'activeDays', 'repos', 'bestDay', 'years', 'followers', 'stars', 'prs', 'issues']
+    .map((k) => [S.stats[k], derived[k] ?? data.stats[k] ?? 0])
     .filter(([, v]) => v > 0)
     .slice(0, 5);
   if (!items.length) items.push([S.stats.repos, data.stats.repos ?? 0]);
@@ -502,7 +509,7 @@ async function stats(t) {
     }
     const top = base - blocks * (sq + gap) - 14;
     b += txt(cx, top, fmt(v), { size: 22, fill: t.text, weight: 700, anchor: 'middle', cls: a.cls('rise', 0.3 + ti * 0.25 + blocks * 0.07 + 0.2) });
-    b += txt(cx, base + 30, label, { size: 14, fill: t.muted, anchor: 'middle', cls: a.cls('fade', 0.3 + ti * 0.25) });
+    b += txt(cx, base + 30, label, { size: label.length > 11 ? 12 : 14, fill: t.muted, anchor: 'middle', cls: a.cls('fade', 0.3 + ti * 0.25) });
   });
   return svgCard({ w: W, h: H, t, a, body: b, label: `GitHub stats${data.sample ? ' (sample data)' : ''}: ${items.map(([l, v]) => `${v} ${l}`).join(', ')}` });
 }
